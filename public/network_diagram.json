@@ -1,0 +1,1354 @@
+{
+  "metadata": {
+    "source_diagram": "network_diagram.svg",
+    "source_inventory": "assets_inventory.md",
+    "format": "draw.io mxGraphModel embedded in SVG",
+    "description": "Industrial factory network topology with per-station Siemens switches, PLCs, HMIs, and a central TP-Link router segment.",
+    "notes": [
+      "Diagram '(n)' prefixes match assets_inventory.md row numbers.",
+      "Station 1 has two switches in the diagram: (24) inside and (25) outside; inventory lists both as 'Station 1 Siemens Switch'.",
+      "Switches (26)–(30) connect stations 2–6; inter-switch links use labeled ports p1–p8.",
+      "(32) Cisco Switch is in the diagram only; not in inventory rows 1–30.",
+      "Diagram label 'PAC3320' corrected to Siemens PAC3220 (inventory 12, 23).",
+      "Festo HMI: diagram IP 172.21.6.10 vs inventory 172.21.6.60 — inventory IP used in nodes."
+    ]
+  },
+  "stations": {
+    "core": {
+      "subnet": "172.21.0.0/24",
+      "inventory_ids": [
+        1,
+        2,
+        3
+      ]
+    },
+    "station_1": {
+      "subnet": "172.21.1.0/24",
+      "inventory_ids": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "switch_inventory_ids": [
+        24,
+        25
+      ]
+    },
+    "station_2": {
+      "subnet": "172.21.2.0/24",
+      "inventory_ids": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "switch_inventory_ids": [
+        26
+      ]
+    },
+    "station_3": {
+      "subnet": "172.21.3.0/24",
+      "inventory_ids": [
+        14,
+        15,
+        16
+      ],
+      "switch_inventory_ids": [
+        27
+      ]
+    },
+    "station_4": {
+      "subnet": "172.21.4.0/24",
+      "inventory_ids": [
+        17,
+        18
+      ],
+      "switch_inventory_ids": [
+        28
+      ]
+    },
+    "station_5": {
+      "subnet": "172.21.5.0/24",
+      "inventory_ids": [
+        19,
+        20
+      ],
+      "switch_inventory_ids": [
+        29
+      ]
+    },
+    "station_6": {
+      "subnet": "172.21.6.0/24",
+      "inventory_ids": [
+        21,
+        22,
+        23
+      ],
+      "switch_inventory_ids": [
+        30
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-16",
+      "inventory_id": 1,
+      "name": "Dell Server",
+      "type": "device",
+      "diagram_label": "(1) Dell Server172.21.0.90",
+      "function": "Web server with a factory dashboard: - live monitoring, - production controls, - registering AI processes, - maintenance controls.",
+      "protocols": [
+        "SMTP",
+        "Domain",
+        "HTTP",
+        "POP3",
+        "MSRPC",
+        "netbios-SSN",
+        "IMAP",
+        "HTTPS",
+        "Microsoft-DS",
+        "Submission",
+        "HPSS-NDAPI",
+        "Cisco-SCCP",
+        "DC",
+        "MySQL",
+        "MS-WBT-Server",
+        "MLChat-Proxy",
+        "HTTP-Alt",
+        "Sun-Answerbook"
+      ],
+      "mac_address": "4C:D7:17:90:73:A2",
+      "ip_address": "172.21.0.90",
+      "ports": []
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-18",
+      "inventory_id": 2,
+      "name": "TP-Link Router",
+      "type": "device",
+      "diagram_label": "(2) TP-Link Router172.21.0.200",
+      "function": "Provides IPs, no connection with outside world?",
+      "protocols": [
+        "Domain",
+        "HTTP",
+        "HTTPS",
+        "UPnP"
+      ],
+      "mac_address": "20:23:51:41:A2:88",
+      "ip_address": "172.21.0.200",
+      "ports": [
+        {
+          "port": "p8",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-62",
+          "peer_name": "Station 3 Siemens Switch",
+          "direction": "in",
+          "via_switch": true
+        }
+      ]
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-19",
+      "inventory_id": 3,
+      "name": "Festo Cloud",
+      "type": "device",
+      "diagram_label": "(3) Festo Cloud172.21.0.210",
+      "function": "Unknown, but the certificate for HTTPS is invalid.",
+      "protocols": [
+        "HTTP",
+        "HTTPS"
+      ],
+      "mac_address": "00:0E:F0:7C:A3:C0",
+      "ip_address": "172.21.0.210",
+      "ports": []
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-21",
+      "inventory_id": 4,
+      "name": "Siemens PLC",
+      "type": "device",
+      "diagram_label": "(4) Siemens PLC172.21.1.1",
+      "function": "PLC which controls the conveyor belt on the first station. Trays are put on this station.",
+      "protocols": [
+        "HTTP",
+        "HTTPS"
+      ],
+      "mac_address": "30:B8:51:32:D3:E7",
+      "ip_address": "172.21.1.1",
+      "ports": []
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-22",
+      "inventory_id": 5,
+      "name": "Siemens HMI",
+      "type": "device",
+      "diagram_label": "(5) Siemens HMI172.21.1.10",
+      "function": "HMI for the initial station conveyor.",
+      "protocols": [
+        "HTTP",
+        "Netbios-SSN",
+        "HTTPS",
+        "Microsoft-DS",
+        "Hotline",
+        "ComplexLink",
+        "VNC",
+        "HTTP-Proxy"
+      ],
+      "mac_address": "30:13:89:35:DA:A8",
+      "ip_address": "172.21.1.10",
+      "ports": []
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-23",
+      "inventory_id": 6,
+      "name": "Turck RFID Scanner",
+      "type": "device",
+      "diagram_label": "(6) Turck RFID Scanner172.21.1.20",
+      "function": "Scans RFIDs of the trays on the first conveyor.",
+      "protocols": [
+        "HTTP"
+      ],
+      "mac_address": "00:07:46:AA:07:CC",
+      "ip_address": "172.21.1.20",
+      "ports": [
+        {
+          "port": "p1",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-80",
+          "peer_name": "Station 1 Siemens Switch",
+          "direction": "in",
+          "via_switch": true
+        }
+      ]
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-24",
+      "inventory_id": 7,
+      "name": "Vetriebs",
+      "type": "device",
+      "diagram_label": "(7) Vetriebs172.21.1.40",
+      "function": "Robot arm controller.",
+      "protocols": [
+        "SSH",
+        "HTTP",
+        "VNC",
+        "50003?",
+        "50006?"
+      ],
+      "mac_address": "00:30:D6:41:1B:24",
+      "ip_address": "172.21.1.40",
+      "ports": [
+        {
+          "port": "p5",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-80",
+          "peer_name": "Station 1 Siemens Switch",
+          "direction": "in",
+          "via_switch": true
+        }
+      ]
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-25",
+      "inventory_id": 8,
+      "name": "ASUSTek Server",
+      "type": "device",
+      "diagram_label": "(8) ASUSTek Server172.21.1.90",
+      "function": "- Robot control, - Camera machine learning.",
+      "protocols": [
+        "HTTP",
+        "HTTPS",
+        "MS-WBT-Server",
+        "KRB524",
+        "UPnP",
+        "Surfpass",
+        "PostgreSQL",
+        "HTTP-Proxy",
+        "IBM-DB2"
+      ],
+      "mac_address": "08:BF:B8:F1:25:E3",
+      "ip_address": "172.21.1.90",
+      "ports": [
+        {
+          "port": "p8",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-10",
+          "peer_name": "Station 2 Siemens Switch",
+          "direction": "in",
+          "via_switch": true
+        }
+      ]
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-27",
+      "inventory_id": 9,
+      "name": "Siemens PLC",
+      "type": "device",
+      "diagram_label": "(9) Siemens PLC172.21.2.1",
+      "function": "Dispenser station controller.",
+      "protocols": [
+        "HTTP",
+        "HTTPS"
+      ],
+      "mac_address": "30:B8:51:33:7E:C7",
+      "ip_address": "172.21.2.1",
+      "ports": [
+        {
+          "port": "p3",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-10",
+          "peer_name": "Station 2 Siemens Switch",
+          "direction": "in",
+          "via_switch": true
+        }
+      ]
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-28",
+      "inventory_id": 10,
+      "name": "Siemens HMI",
+      "type": "device",
+      "diagram_label": "(10) Siemens HMI172.21.2.10",
+      "function": "Dispenser station",
+      "protocols": [
+        "HTTP",
+        "Netbios-SSN",
+        "HTTPS",
+        "Microsoft-DS",
+        "Hotline",
+        "ComplexLink",
+        "VNC",
+        "HTTP-Proxy"
+      ],
+      "mac_address": "30:13:89:35:D8:AF",
+      "ip_address": "172.21.2.10",
+      "ports": []
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-30",
+      "inventory_id": 11,
+      "name": "Festo PLC",
+      "type": "device",
+      "diagram_label": "(11) Festo PLC172.21.2.60",
+      "function": "Motion controller for the dispenser station.",
+      "protocols": [
+        "FTP",
+        "HTTP",
+        "HPSS-NDAPI",
+        "HTTP-Proxy"
+      ],
+      "mac_address": "00:0E:F0:99:CB:38",
+      "ip_address": "172.21.2.60",
+      "ports": []
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-31",
+      "inventory_id": 12,
+      "name": "Siemens PAC3220",
+      "type": "device",
+      "diagram_label": "(12) Siemens PAC3320172.21.2.61",
+      "function": "Dispenser station power measuring sensors.",
+      "protocols": [
+        "HTTP"
+      ],
+      "mac_address": "10:DF:FC:17:DC:72",
+      "ip_address": "172.21.2.61",
+      "ports": [
+        {
+          "port": "p6",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-10",
+          "peer_name": "Station 2 Siemens Switch",
+          "direction": "in",
+          "via_switch": true
+        }
+      ]
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-34",
+      "inventory_id": 13,
+      "name": "Siemens ET 200SP",
+      "type": "device",
+      "diagram_label": "(13) Siemens ET 200SP172.21.2.100",
+      "function": "I/O System",
+      "protocols": [
+        "ProfiNET"
+      ],
+      "mac_address": "4C:E7:05:4B:46:4B",
+      "ip_address": "172.21.2.100",
+      "ports": [
+        {
+          "port": "p5",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-10",
+          "peer_name": "Station 2 Siemens Switch",
+          "direction": "out",
+          "via_switch": true
+        }
+      ]
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-37",
+      "inventory_id": 14,
+      "name": "Siemens PLC",
+      "type": "device",
+      "diagram_label": "(14) Siemens PLC172.21.3.1",
+      "function": "Camera station controller.",
+      "protocols": [
+        "HTTP",
+        "HTTPS"
+      ],
+      "mac_address": "30:B8:51:32:D3:9B",
+      "ip_address": "172.21.3.1",
+      "ports": [
+        {
+          "port": "p3",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-62",
+          "peer_name": "Station 3 Siemens Switch",
+          "direction": "out",
+          "via_switch": true
+        }
+      ]
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-39",
+      "inventory_id": 15,
+      "name": "Siemens HMI",
+      "type": "device",
+      "diagram_label": "(15) Siemens HMI172.21.3.10",
+      "function": "Camera station HMI.",
+      "protocols": [
+        "HTTP",
+        "Netbios-SSN",
+        "HTTPS",
+        "Microsoft-DS",
+        "Hotline",
+        "ComplexLink",
+        "VNC",
+        "HTTP-Proxy"
+      ],
+      "mac_address": "30:13:89:2C:E9:C5",
+      "ip_address": "172.21.3.10",
+      "ports": []
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-40",
+      "inventory_id": 16,
+      "name": "Sensoport Camera",
+      "type": "device",
+      "diagram_label": "(16) Sensoport Camera172.21.3.50",
+      "function": "Camera station camera.",
+      "protocols": [
+        "SSH",
+        "HTTP",
+        "x25-SVC-Port",
+        "Cisco-SCCP",
+        "Globe",
+        "Finger",
+        "Mailbox",
+        "Deslogin",
+        "Invokator"
+      ],
+      "mac_address": "00:19:6F:0D:A3:72",
+      "ip_address": "172.21.3.50",
+      "ports": [
+        {
+          "port": "p4",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-62",
+          "peer_name": "Station 3 Siemens Switch",
+          "direction": "in",
+          "via_switch": true
+        }
+      ]
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-43",
+      "inventory_id": 17,
+      "name": "Siemens PLC",
+      "type": "device",
+      "diagram_label": "(17) Siemens PLC172.21.4.1",
+      "function": "Cover dispenser station controller.",
+      "protocols": [
+        "HTTP",
+        "HTTPS"
+      ],
+      "mac_address": "30:B8:51:33:7E:24",
+      "ip_address": "172.21.4.1",
+      "ports": [
+        {
+          "port": "p2",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-66",
+          "peer_name": "Station 4 Siemens Switch",
+          "direction": "out",
+          "via_switch": true
+        }
+      ]
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-45",
+      "inventory_id": 18,
+      "name": "Siemens HMI",
+      "type": "device",
+      "diagram_label": "(18) Siemens HMI172.21.4.10",
+      "function": "Cover dispenser station HMI.",
+      "protocols": [
+        "HTTP",
+        "Netbios-SSN",
+        "HTTPS",
+        "Microsoft-DS",
+        "Hotline",
+        "ComplexLink",
+        "VNC",
+        "HTTP-Proxy"
+      ],
+      "mac_address": "30:13:89:35:D9:EF",
+      "ip_address": "172.21.4.10",
+      "ports": []
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-46",
+      "inventory_id": 19,
+      "name": "Siemens PLC",
+      "type": "device",
+      "diagram_label": "(19) Siemens PLC172.21.5.1",
+      "function": "Cover press station controller.",
+      "protocols": [
+        "HTTP",
+        "HTTPS"
+      ],
+      "mac_address": "30:B8:51:33:7E:62",
+      "ip_address": "172.21.5.1",
+      "ports": [
+        {
+          "port": "p3",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-72",
+          "peer_name": "Station 5 Siemens Switch",
+          "direction": "in",
+          "via_switch": true
+        }
+      ]
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-47",
+      "inventory_id": 20,
+      "name": "Siemens HMI",
+      "type": "device",
+      "diagram_label": "(20) Siemens HMI172.21.5.10",
+      "function": "Cover press station HMI.",
+      "protocols": [
+        "HTTP",
+        "Netbios-SSN",
+        "HTTPS",
+        "Microsoft-DS",
+        "Hotline",
+        "ComplexLink",
+        "VNC",
+        "HTTP-Proxy"
+      ],
+      "mac_address": "30:13:89:36:6A:EE",
+      "ip_address": "172.21.5.10",
+      "ports": []
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-49",
+      "inventory_id": 21,
+      "name": "Siemens PLC",
+      "type": "device",
+      "diagram_label": "(21) Siemens PLC172.21.6.1",
+      "function": "Oven station controller.",
+      "protocols": [
+        "HTTP",
+        "HTTPS"
+      ],
+      "mac_address": "30:B8:51:32:D4:5F",
+      "ip_address": "172.21.6.1",
+      "ports": [
+        {
+          "port": "p3",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-92",
+          "peer_name": "Station 6 Siemens Switch",
+          "direction": "in",
+          "via_switch": true
+        }
+      ]
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-50",
+      "inventory_id": 22,
+      "name": "Festo HMI",
+      "type": "device",
+      "diagram_label": "(22) Festo HMI172.21.6.10",
+      "function": "Oven station HMI.",
+      "protocols": [
+        "FTP",
+        "HTTP",
+        "HPSS-NDAPI",
+        "HTTP-Proxy"
+      ],
+      "mac_address": "00:0E:F0:93:AF:99",
+      "ip_address": "172.21.6.60",
+      "ports": []
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-51",
+      "inventory_id": 23,
+      "name": "Siemens PAC3220",
+      "type": "device",
+      "diagram_label": "(23) Siemens PAC3320172.21.6.61",
+      "function": "Oven station temperature measuring sensors.",
+      "protocols": [
+        "HTTP"
+      ],
+      "mac_address": "10:DF:FC:17:DC:6C",
+      "ip_address": "172.21.6.61",
+      "ports": [
+        {
+          "port": "p2",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-92",
+          "peer_name": "Station 6 Siemens Switch",
+          "direction": "in",
+          "via_switch": true
+        }
+      ]
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-80",
+      "inventory_id": 24,
+      "name": "Station 1 Siemens Switch",
+      "type": "switch",
+      "diagram_label": "(24) Station 1 Siemens Switch(Inside)",
+      "function": "Siemens switch to connect PLCs and HMI.",
+      "protocols": [],
+      "mac_address": null,
+      "ip_address": null,
+      "ports": [
+        {
+          "port": "p1",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-23",
+          "peer_name": "Turck RFID Scanner",
+          "direction": "out"
+        },
+        {
+          "port": "p4",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-10",
+          "peer_name": "Station 2 Siemens Switch",
+          "direction": "out"
+        },
+        {
+          "port": "p5",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-24",
+          "peer_name": "Vetriebs",
+          "direction": "out"
+        }
+      ]
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-15",
+      "inventory_id": 25,
+      "name": "Station 1 Siemens Switch",
+      "type": "switch",
+      "diagram_label": "(25) Station 1Siemens Switch(Outside)",
+      "function": "Siemens switch to connect PLCs and HMI.",
+      "protocols": [],
+      "mac_address": null,
+      "ip_address": null,
+      "ports": [
+        {
+          "port": "p2",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-10",
+          "peer_name": "Station 2 Siemens Switch",
+          "direction": "out"
+        }
+      ]
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-10",
+      "inventory_id": 26,
+      "name": "Station 2 Siemens Switch",
+      "type": "switch",
+      "diagram_label": "(26) Station 2Siemens Switch",
+      "function": "Siemens switch to connect PLCs and HMI.",
+      "protocols": [],
+      "mac_address": null,
+      "ip_address": null,
+      "ports": [
+        {
+          "port": "p1",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-62",
+          "peer_name": "Station 3 Siemens Switch",
+          "direction": "out"
+        },
+        {
+          "port": "p3",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-27",
+          "peer_name": "Siemens PLC",
+          "direction": "out"
+        },
+        {
+          "port": "p5",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-34",
+          "peer_name": "Siemens ET 200SP",
+          "direction": "in"
+        },
+        {
+          "port": "p6",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-31",
+          "peer_name": "Siemens PAC3220",
+          "direction": "out"
+        },
+        {
+          "port": "p8",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-25",
+          "peer_name": "ASUSTek Server",
+          "direction": "out"
+        }
+      ]
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-62",
+      "inventory_id": 27,
+      "name": "Station 3 Siemens Switch",
+      "type": "switch",
+      "diagram_label": "(27) Station 3Siemens Switch",
+      "function": "Siemens switch to connect PLCs and HMI.",
+      "protocols": [],
+      "mac_address": null,
+      "ip_address": null,
+      "ports": [
+        {
+          "port": "p1",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-66",
+          "peer_name": "Station 4 Siemens Switch",
+          "direction": "out"
+        },
+        {
+          "port": "p3",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-37",
+          "peer_name": "Siemens PLC",
+          "direction": "in"
+        },
+        {
+          "port": "p4",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-40",
+          "peer_name": "Sensoport Camera",
+          "direction": "out"
+        },
+        {
+          "port": "p5",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-83",
+          "peer_name": "(32) Cisco Switch",
+          "direction": "out"
+        },
+        {
+          "port": "p8",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-18",
+          "peer_name": "TP-Link Router",
+          "direction": "out"
+        }
+      ]
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-66",
+      "inventory_id": 28,
+      "name": "Station 4 Siemens Switch",
+      "type": "switch",
+      "diagram_label": "(28) Station 4Siemens Switch",
+      "function": "Siemens switch to connect PLCs and HMI.",
+      "protocols": [],
+      "mac_address": null,
+      "ip_address": null,
+      "ports": [
+        {
+          "port": "p1",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-72",
+          "peer_name": "Station 5 Siemens Switch",
+          "direction": "out"
+        },
+        {
+          "port": "p2",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-43",
+          "peer_name": "Siemens PLC",
+          "direction": "in"
+        }
+      ]
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-72",
+      "inventory_id": 29,
+      "name": "Station 5 Siemens Switch",
+      "type": "switch",
+      "diagram_label": "(29) Station 5Siemens Switch",
+      "function": "Siemens switch to connect PLCs and HMI.",
+      "protocols": [],
+      "mac_address": null,
+      "ip_address": null,
+      "ports": [
+        {
+          "port": "p1",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-92",
+          "peer_name": "Station 6 Siemens Switch",
+          "direction": "out"
+        },
+        {
+          "port": "p3",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-46",
+          "peer_name": "Siemens PLC",
+          "direction": "out"
+        }
+      ]
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-92",
+      "inventory_id": 30,
+      "name": "Station 6 Siemens Switch",
+      "type": "switch",
+      "diagram_label": "(30) Station 6Siemens Switch",
+      "function": "Siemens switch to connect PLCs and HMI.",
+      "protocols": [],
+      "mac_address": null,
+      "ip_address": null,
+      "ports": [
+        {
+          "port": "p2",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-51",
+          "peer_name": "Siemens PAC3220",
+          "direction": "out"
+        },
+        {
+          "port": "p3",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-49",
+          "peer_name": "Siemens PLC",
+          "direction": "out"
+        }
+      ]
+    },
+    {
+      "diagram_id": "gKcfbyXhsxXOcVkLQlw8-83",
+      "inventory_id": 32,
+      "name": "(32) Cisco Switch",
+      "type": "device",
+      "diagram_label": "(32) Cisco Switch",
+      "function": "Core/network switch (diagram only; not in assets_inventory.md rows 1–30)",
+      "protocols": null,
+      "mac_address": null,
+      "ip_address": null,
+      "ports": [
+        {
+          "port": "p5",
+          "peer_diagram_id": "gKcfbyXhsxXOcVkLQlw8-62",
+          "peer_name": "Station 3 Siemens Switch",
+          "direction": "in",
+          "via_switch": true
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-10",
+        "inventory_id": 26,
+        "name": "Station 2 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-25",
+        "inventory_id": 8,
+        "name": "ASUSTek Server",
+        "type": "device",
+        "ip_address": "172.21.1.90"
+      },
+      "switch_port": "p8"
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-10",
+        "inventory_id": 26,
+        "name": "Station 2 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-27",
+        "inventory_id": 9,
+        "name": "Siemens PLC",
+        "type": "device",
+        "ip_address": "172.21.2.1"
+      },
+      "switch_port": "p3"
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-10",
+        "inventory_id": 26,
+        "name": "Station 2 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-62",
+        "inventory_id": 27,
+        "name": "Station 3 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "switch_port": "p1"
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-10",
+        "inventory_id": 26,
+        "name": "Station 2 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-31",
+        "inventory_id": 12,
+        "name": "Siemens PAC3220",
+        "type": "device",
+        "ip_address": "172.21.2.61"
+      },
+      "switch_port": "p6"
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-15",
+        "inventory_id": 25,
+        "name": "Station 1 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-10",
+        "inventory_id": 26,
+        "name": "Station 2 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "switch_port": "p2"
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-15",
+        "inventory_id": 25,
+        "name": "Station 1 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-21",
+        "inventory_id": 4,
+        "name": "Siemens PLC",
+        "type": "device",
+        "ip_address": "172.21.1.1"
+      },
+      "switch_port": null
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-18",
+        "inventory_id": 2,
+        "name": "TP-Link Router",
+        "type": "device",
+        "ip_address": "172.21.0.200"
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-16",
+        "inventory_id": 1,
+        "name": "Dell Server",
+        "type": "device",
+        "ip_address": "172.21.0.90"
+      },
+      "switch_port": null
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-21",
+        "inventory_id": 4,
+        "name": "Siemens PLC",
+        "type": "device",
+        "ip_address": "172.21.1.1"
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-22",
+        "inventory_id": 5,
+        "name": "Siemens HMI",
+        "type": "device",
+        "ip_address": "172.21.1.10"
+      },
+      "switch_port": null
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-27",
+        "inventory_id": 9,
+        "name": "Siemens PLC",
+        "type": "device",
+        "ip_address": "172.21.2.1"
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-28",
+        "inventory_id": 10,
+        "name": "Siemens HMI",
+        "type": "device",
+        "ip_address": "172.21.2.10"
+      },
+      "switch_port": null
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-30",
+        "inventory_id": 11,
+        "name": "Festo PLC",
+        "type": "device",
+        "ip_address": "172.21.2.60"
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-31",
+        "inventory_id": 12,
+        "name": "Siemens PAC3220",
+        "type": "device",
+        "ip_address": "172.21.2.61"
+      },
+      "switch_port": null
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-34",
+        "inventory_id": 13,
+        "name": "Siemens ET 200SP",
+        "type": "device",
+        "ip_address": "172.21.2.100"
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-10",
+        "inventory_id": 26,
+        "name": "Station 2 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "switch_port": "p5"
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-37",
+        "inventory_id": 14,
+        "name": "Siemens PLC",
+        "type": "device",
+        "ip_address": "172.21.3.1"
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-62",
+        "inventory_id": 27,
+        "name": "Station 3 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "switch_port": "p3"
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-39",
+        "inventory_id": 15,
+        "name": "Siemens HMI",
+        "type": "device",
+        "ip_address": "172.21.3.10"
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-37",
+        "inventory_id": 14,
+        "name": "Siemens PLC",
+        "type": "device",
+        "ip_address": "172.21.3.1"
+      },
+      "switch_port": null
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-43",
+        "inventory_id": 17,
+        "name": "Siemens PLC",
+        "type": "device",
+        "ip_address": "172.21.4.1"
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-66",
+        "inventory_id": 28,
+        "name": "Station 4 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "switch_port": "p2"
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-45",
+        "inventory_id": 18,
+        "name": "Siemens HMI",
+        "type": "device",
+        "ip_address": "172.21.4.10"
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-43",
+        "inventory_id": 17,
+        "name": "Siemens PLC",
+        "type": "device",
+        "ip_address": "172.21.4.1"
+      },
+      "switch_port": null
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-49",
+        "inventory_id": 21,
+        "name": "Siemens PLC",
+        "type": "device",
+        "ip_address": "172.21.6.1"
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-50",
+        "inventory_id": 22,
+        "name": "Festo HMI",
+        "type": "device",
+        "ip_address": "172.21.6.60"
+      },
+      "switch_port": null
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-62",
+        "inventory_id": 27,
+        "name": "Station 3 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-66",
+        "inventory_id": 28,
+        "name": "Station 4 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "switch_port": "p1"
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-62",
+        "inventory_id": 27,
+        "name": "Station 3 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-18",
+        "inventory_id": 2,
+        "name": "TP-Link Router",
+        "type": "device",
+        "ip_address": "172.21.0.200"
+      },
+      "switch_port": "p8"
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-62",
+        "inventory_id": 27,
+        "name": "Station 3 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-40",
+        "inventory_id": 16,
+        "name": "Sensoport Camera",
+        "type": "device",
+        "ip_address": "172.21.3.50"
+      },
+      "switch_port": "p4"
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-62",
+        "inventory_id": 27,
+        "name": "Station 3 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-83",
+        "inventory_id": 32,
+        "name": "(32) Cisco Switch",
+        "type": "device",
+        "ip_address": null
+      },
+      "switch_port": "p5"
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-66",
+        "inventory_id": 28,
+        "name": "Station 4 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-72",
+        "inventory_id": 29,
+        "name": "Station 5 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "switch_port": "p1"
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-72",
+        "inventory_id": 29,
+        "name": "Station 5 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-46",
+        "inventory_id": 19,
+        "name": "Siemens PLC",
+        "type": "device",
+        "ip_address": "172.21.5.1"
+      },
+      "switch_port": "p3"
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-72",
+        "inventory_id": 29,
+        "name": "Station 5 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-92",
+        "inventory_id": 30,
+        "name": "Station 6 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "switch_port": "p1"
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-80",
+        "inventory_id": 24,
+        "name": "Station 1 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-10",
+        "inventory_id": 26,
+        "name": "Station 2 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "switch_port": "p4"
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-80",
+        "inventory_id": 24,
+        "name": "Station 1 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-23",
+        "inventory_id": 6,
+        "name": "Turck RFID Scanner",
+        "type": "device",
+        "ip_address": "172.21.1.20"
+      },
+      "switch_port": "p1"
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-80",
+        "inventory_id": 24,
+        "name": "Station 1 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-24",
+        "inventory_id": 7,
+        "name": "Vetriebs",
+        "type": "device",
+        "ip_address": "172.21.1.40"
+      },
+      "switch_port": "p5"
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-66",
+        "inventory_id": 28,
+        "name": "Station 4 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-19",
+        "inventory_id": 3,
+        "name": "Festo Cloud",
+        "type": "device",
+        "ip_address": "172.21.0.210"
+      },
+      "switch_port": null
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-46",
+        "inventory_id": 19,
+        "name": "Siemens PLC",
+        "type": "device",
+        "ip_address": "172.21.5.1"
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-47",
+        "inventory_id": 20,
+        "name": "Siemens HMI",
+        "type": "device",
+        "ip_address": "172.21.5.10"
+      },
+      "switch_port": null
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-92",
+        "inventory_id": 30,
+        "name": "Station 6 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-51",
+        "inventory_id": 23,
+        "name": "Siemens PAC3220",
+        "type": "device",
+        "ip_address": "172.21.6.61"
+      },
+      "switch_port": "p2"
+    },
+    {
+      "source": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-92",
+        "inventory_id": 30,
+        "name": "Station 6 Siemens Switch",
+        "type": "switch",
+        "ip_address": null
+      },
+      "target": {
+        "diagram_id": "gKcfbyXhsxXOcVkLQlw8-49",
+        "inventory_id": 21,
+        "name": "Siemens PLC",
+        "type": "device",
+        "ip_address": "172.21.6.1"
+      },
+      "switch_port": "p3"
+    }
+  ]
+}
